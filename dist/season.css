@@ -1,0 +1,60 @@
+.mast #top #time-link{order:-5}.mast #top #fold-link{order:-1}
+.mast{border-bottom:1px solid #795a312e}
+body:has(.wn-ch) .mast{border-bottom:0}
+@media(max-width:1160px){.mast .identity span{display:none}.mast #top{letter-spacing:.04em}}
+@media(max-width:965px){
+.mast #top a[href^="#pairs/"]{display:none}
+}
+@media(max-width:710px){
+ .mast #top #time-link{font-size:15px}
+ .mast .identity{font-size:23px}
+}
+@media(max-width:485px){.mast #top #atlas{display:none}.mast .identity img{display:block;width:22px;height:22px}.mast .identity{gap:4px}}
+@media(max-width:355px){.mast .identity img{display:none}}
+.season{--sea:#16645e;--stain:#a94123;--text:#282e2e;--old:#785e3a;color:var(--text);width:min(89%,1540px);margin:auto}
+.ss-wrap{min-height:clamp(505px,calc(100svh - var(--mast) - 98px),910px);margin:auto;display:grid;align-items:center;grid-template-columns:57% 30% 10%;gap:1.5%}
+.ss-art{display:grid;position:relative;place-items:center}
+.ss-art canvas{width:100%;display:block;touch-action:none;cursor:grab;min-width:0;max-height:79svh;object-fit:contain;aspect-ratio:720/620}
+.ss-art canvas.ss-moving{cursor:grabbing}
+.season[data-spot="5"] .ss-poem h1{font-size:min(4.3vw,68px)}.ss-score{display:flex;flex-direction:column;align-items:stretch;justify-content:center}
+.ss-score button{display:flex;align-items:center;font-size:14px;white-space:nowrap;min-height:clamp(48px,7.7vh,80px);gap:12%;color:#6e675c}
+.ss-score i{height:5px;flex:1;background:#8c816942;transform-origin:right}
+.ss-score b{font-size:17px;font-weight:400}
+.ss-score button[aria-pressed=true],.ss-score button:hover{color:var(--stain)}
+.ss-score button[aria-pressed=true] i,.ss-score button:hover i{background:currentColor;transform:scaleX(1.09)}
+.ss-copy{max-width:360px;padding-right:5%}
+.ss-poem h1{font-family:pen,Song,serif;font-size:min(5vw,85px);letter-spacing:.025em;line-height:1.26;margin:clamp(34px,6vh,74px) 0 2px -.05em;color:#1e3834;white-space:nowrap}
+.season[data-spot="2"] h1{font-size:min(3.78vw,55px)}
+/* 给六条爻辞留出同样的行高，连点时书眉与翻爻按钮都留在原位。 */
+.ss-poem h1{min-height:min(6.3vw,107.1px);display:flex;align-items:center}
+.ss-second{font-size:clamp(19px,2vw,31px);letter-spacing:.11em;line-height:1.6;min-height:1.6em}
+.ss-poem p{display:none}
+.ss-inscription{display:flex;align-items:center;gap:14px;letter-spacing:.18em;color:var(--old)}
+.ss-inscription span{display:grid;place-items:center;font:25px pen,Song,serif;color:var(--paper);background:var(--stain);padding:2px 3px;letter-spacing:0;outline:1px solid var(--paper);outline-offset:-3px;border-radius:5px 3px 6px 4px;transform:rotate(-4deg);width:37px;height:40px}
+.ss-inscription i{width:37px;border-top:1px solid #9b784c7a}.ss-inscription b{font-weight:400}
+.ss-footnote{display:flex;align-items:baseline;gap:15px;margin:22px 0 0;line-height:1.85;font-size:clamp(16px,1.4vw,21px)}
+.ss-footnote span{flex:none;letter-spacing:.13em;color:var(--old);font-size:14px}.ss-footnote q{quotes:none}
+.ss-turn{border-top:1px solid var(--rule);padding-top:14px;margin-top:clamp(36px,6vh,88px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.ss-turn button{min-height:44px;letter-spacing:.12em}.ss-turn [data-ahead]{color:var(--sea);padding:0 0 0 15px;text-shadow:.2px .1px currentColor}
+.ss-turn button:disabled{color:#7c7365;cursor:default}
+.ss-turn [data-ahead]:hover{color:var(--stain)}
+.ss-bottom{display:flex;align-items:center;gap:3vw;border-top:1px solid var(--rule);padding:22px 0 29px;font-size:15px;letter-spacing:.065em;color:var(--sea)}
+.ss-bottom span{display:flex;align-items:center;gap:12px;margin-right:auto;letter-spacing:.05em;color:var(--old)}
+@media(max-width:1050px){.ss-bottom .ss-save{display:none}}
+@media(max-width:1000px){.ss-wrap{grid-template-columns:53% 31% 12%;gap:2%}.ss-turn{margin-top:30px}.ss-bottom{letter-spacing:.02em;font-size:14px;gap:2vw}.ss-bottom span{gap:4px;letter-spacing:0}.ss-copy{padding:0}.ss-score button{gap:7%}}
+@media(max-width:780px){
+ .ss-wrap{grid-template-columns:1fr 118px;grid-template-rows:auto auto;column-gap:6%;row-gap:4px;min-height:auto;margin:0 auto;max-width:560px}
+ .ss-art{grid-column:1/-1;margin:0 -5%}.ss-art canvas{max-height:46svh;min-height:240px;width:100%}
+ .ss-score button{min-height:38px}.ss-score{gap:1px}.ss-inscription{gap:8px;letter-spacing:.06em;font-size:15px}.ss-inscription span{font-size:20px;width:30px;height:32px}.ss-inscription i{width:16px}
+ .season[data-spot="5"] .ss-poem h1{font-size:min(9vw,55px)}.ss-poem h1{font-size:clamp(34px,9.55vw,53px);margin-top:20px}.season[data-spot="2"] h1{font-size:clamp(22px,6.9vw,37px)}
+ .ss-second{font-size:17px;letter-spacing:.06em}.ss-footnote{margin-top:10px;display:block;line-height:1.7;font-size:16px}.ss-footnote span{margin-right:8px;font-size:13px}
+ .ss-turn{margin-top:17px;padding-top:3px;font-size:15px}
+ .ss-bottom{display:grid;grid-template-columns:auto auto auto;justify-content:space-between;margin-top:17px;padding:12px 0 23px;gap:13px 0;text-align:center}
+ .ss-bottom span{grid-column:1/-1;margin:auto;font-size:14px}.ss-bottom a[href="#wan"]{font-size:0}.ss-bottom a[href="#wan"]:after{content:"万象选卦";font-size:14px}
+}
+@media(max-width:490px){.ss-wrap{grid-template-columns:minmax(0,1fr) 25%;column-gap:7.6%}.ss-score button{gap:10%}.ss-score b{font-size:15px}.ss-score button span{font-size:13px}}
+@media(max-width:360px){.ss-copy .ss-poem h1{font-size:9.8vw}.season[data-spot="2"] h1{font-size:6.95vw}.ss-bottom a,.ss-bottom a[href="#wan"]:after{font-size:13px}.ss-score button span{font-size:12px}.ss-inscription i{width:10px}.ss-inscription{gap:5px}}
+@media(max-width:780px){.ss-poem h1{min-height:clamp(42.84px,12.033vw,69.3px)}}
+@media(max-width:360px){.ss-poem h1{min-height:12.348vw}}
+@media(max-width:385px),(min-width:781px) and (max-width:850px){.ss-footnote{min-height:2lh}}
+.season :is(a,button){transition:none;touch-action:manipulation}

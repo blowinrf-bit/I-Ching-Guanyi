@@ -1,0 +1,78 @@
+/* 印色与留白。底纹为纸纤维，掩膜只改变着色处的浓淡。 */
+.press-leaf .t-sketch,.press-leaf .x-art>svg{
+ -webkit-mask-image:var(--press-grain,none);mask-image:var(--press-grain,none);
+ -webkit-mask-size:172px 172px;mask-size:172px 172px;mask-clip:no-clip;
+ filter:saturate(1.09) contrast(1.06)
+}
+.press-leaf .x-art>svg{mask-position:29px 53px}
+.press-leaf .x-title [data-pigment]{display:inline-block}
+.press-leaf [data-pigment]{
+ --press-water:#24727a;--press-gold:#a16320;
+ --press-lib:var(--tone);
+ --press-amt:var(--press-g,0);
+ --press-dx:0em;--press-dy:0em;
+ position:relative;
+ -webkit-mask-image:var(--press-grain,none);mask-image:var(--press-grain,none);
+ -webkit-mask-size:145px 145px;mask-size:145px 145px;
+ mask-clip:no-clip;mask-position:calc(var(--press-seq)*31px) 27px
+}
+.press-leaf [data-pigment=sun]{--press-lib:#9c5720}
+.press-leaf [data-pigment=soak]{--press-lib:#135f72}
+.press-leaf [data-pigment=rise]{--press-lib:#256245}
+.press-leaf [data-pigment=sink]{--press-lib:#815438}
+.press-leaf [data-pigment=wind]{--press-lib:#534b89}
+.press-leaf [data-pigment=sound]{--press-lib:#993e40}
+.press-leaf [data-pigment]:not([data-pigment=print]){color:var(--press-lib)}
+.press-leaf .t-type button:is(:hover,:focus-visible) [data-pigment]{color:var(--verm)}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ .press-leaf [data-pigment=soak]{
+   --press-level:62%;
+   background:linear-gradient(176deg,#253e48 0%,#253e48 var(--press-level),#559b9b calc(var(--press-level) + 2%),#195f6e calc(var(--press-level) + 6%),#124e68 100%);
+   background-size:100% 161%;background-position:0 calc(26% + var(--press-amt)*58%);
+   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+ }
+ .press-leaf.scene-63[data-pos="6"] [data-pigment=soak]{--press-level:25%}
+ .press-leaf.scene-48[data-at="5"] [data-pigment=soak]{--press-water:#875833;background-image:linear-gradient(173deg,#3e463c 41%,#98774a 43%,#684832 73%)}
+ .press-leaf [data-pigment=sun]{
+   background:linear-gradient(164deg,#644182 8%,#a93c26 42%,#c98321 60%,#9e4d21 74%,#3c3861 99%);
+   background-size:100% 175%;background-position:0 calc(34% + var(--press-amt)*64%);
+   -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ .press-leaf [data-pigment]{transition:translate .27s ease,opacity .27s,rotate .27s,background-position .35s}
+ .press-leaf .t-words[data-stir=""] [data-pigment],.press-leaf .x-title [data-pigment]{
+   animation-duration:1.24s;animation-delay:calc(42ms * var(--press-seq));animation-timing-function:cubic-bezier(.23,.65,.22,1)
+ }
+ .press-leaf :is(.t-words[data-stir=""],.x-title) [data-pigment=soak]{animation-name:press-tide}
+ .press-leaf :is(.t-words[data-stir=""],.x-title) [data-pigment=rise]{animation-name:press-bud}
+ .press-leaf :is(.t-words[data-stir=""],.x-title) [data-pigment=wind]{animation-name:press-gust}
+ .press-leaf :is(.t-words[data-stir=""],.x-title) [data-pigment=sound]{animation-name:press-echo}
+ .press-leaf :is(.t-words[data-stir=""],.x-title) [data-pigment=sun]{animation-name:press-sunset}
+ .press-leaf :is(.t-words[data-stir=""],.x-title) [data-pigment=sink]{animation-name:press-settle}
+ .press-leaf .t-words:not([data-stir=""]) [data-pigment]{
+   animation:none;transition:none;
+   translate:calc(var(--press-dx) * var(--press-amt)) calc(var(--press-dy) * var(--press-amt))
+ }
+ .press-leaf [data-stir=up] [data-pigment],.press-leaf [data-stir=open] [data-pigment]{--press-dy:-.25em}
+ .press-leaf [data-stir=down] [data-pigment]{--press-dy:.22em}
+ .press-leaf [data-stir=left] [data-pigment]{--press-dx:-.18em}
+ .press-leaf [data-stir=right] [data-pigment]{--press-dx:.18em}
+ .press-leaf [data-stir=split] [data-pigment],.press-leaf [data-stir=join] [data-pigment]{--press-dx:calc(.21em * var(--press-side))}
+ .press-leaf [data-stir=join] [data-pigment]{--press-dx:calc(-.17em * var(--press-side))}
+ .press-leaf [data-stir=pour] [data-pigment],.press-leaf [data-stir=turn] [data-pigment]{rotate:calc(12deg * var(--press-amt))}
+ .press-leaf [data-stir=rub] [data-pigment]{opacity:calc(1 - .78 * var(--press-amt))}
+ .press-leaf [data-stir=still] [data-pigment=print],.press-leaf [data-stir=hold] [data-pigment=print]{color:color-mix(in srgb,var(--tone) calc(100% - var(--press-amt) * 100%),var(--ink))}
+ .press-leaf.scene-36 [data-stir=hold] [data-pigment=sun]{opacity:calc(1 - .8 * var(--press-amt))}
+ .press-leaf.scene-62 [data-stir=up] [data-pigment]{--press-dy:-.45em;--press-dx:.2em;opacity:calc(1 - .83 * var(--press-amt))}
+ .press-leaf.scene-15 [data-stir=rub] u span{color:var(--tone);opacity:var(--press-g)}
+ .press-leaf.scene-15 [data-stir=rub] [data-pigment=sink]{opacity:calc(1 - .26 * var(--press-amt))}
+ .press-leaf.twin1.x-drag .x-title [data-pigment]{animation:none;transition:none;translate:0 calc(-.28em * var(--draw))}
+}
+@keyframes press-tide{0%{background-position:0 0}55%{background-position:0 77%}}
+@keyframes press-sunset{0%{background-position:0 96%}58%{background-position:0 11%}}
+@keyframes press-bud{0%{clip-path:inset(85% 0 0);translate:0 .12em}65%{clip-path:inset(0%);translate:0 -.07em}100%{clip-path:inset(0%);translate:0 0}}
+@keyframes press-settle{0%{translate:0 -.21em}66%{translate:0 .03em}}
+@keyframes press-gust{0%{translate:-.21em .08em;rotate:-7deg}60%{translate:.06em -.025em;rotate:2deg}100%{translate:0 0;rotate:0deg}}
+@keyframes press-echo{0%{text-shadow:0 0 transparent}30%{text-shadow:0 0 var(--tone)}90%,100%{text-shadow:.32em -.09em .06em transparent}}
+@media(forced-colors:active){.press-leaf [data-pigment]{background:none;color:CanvasText;-webkit-text-fill-color:currentColor;mask-image:none}}

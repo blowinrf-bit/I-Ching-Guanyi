@@ -1,0 +1,25 @@
+.gift-page{min-height:calc(94svh - var(--mast));width:min(89%,1190px);margin:auto;display:grid;grid-template-columns:55% 38%;gap:12px 7%;align-items:center;grid-template-rows:1fr auto}
+.gf-art svg{display:block;width:100%;overflow:visible}
+.gf-page{padding-block:6vh}
+.gf-kicker{font-size:17px;color:#8b6229;letter-spacing:.21em}
+.gf-page h1{font-family:pen,Song,serif;color:#1e4645;font-size:clamp(40px,5vw,71px);line-height:1.26;margin:.42em 0 .48em}
+.gf-v{font-size:clamp(17px,1.6vw,22px);line-height:2;letter-spacing:.05em}
+.gf-v small{display:block;font-size:14px;color:#8e603e;letter-spacing:.13em;margin-top:12px}
+.gf-btn{margin-top:30px;padding:10px 0;border-bottom:1px solid currentColor;display:inline-flex;align-items:center;color:#984325;gap:15px;letter-spacing:.13em}
+.gf-btn svg{height:35px;width:31px}
+.gf-yarrow{transform:rotate(var(--closed));transition:transform 1.35s cubic-bezier(.18,.57,.14,1) var(--lag)}
+.gift-page:not([data-step="0"]) .gf-yarrow{transform:rotate(var(--opened))}
+.gf-cups{transition:opacity 1.3s}
+.gift-page:not([data-step="2"]) .gf-cups{opacity:0}
+.gf-cup{transition:transform 1.4s;transform:translateX(var(--dx))}
+.gift-page:not([data-step="2"]) .gf-cup{transform:translate(0,12px)}
+.gf-birds{transition:transform 1s,opacity .65s}
+.gift-page:not([data-step="0"]) .gf-birds{transform:translateY(-18px);opacity:0}
+.gf-bundle{transition:opacity 1s,transform 1.3s;opacity:0}
+.gift-page[data-step="1"] .gf-bundle{opacity:1;transition-delay:.18s}
+.gift-page[data-step="2"] .gf-bundle{opacity:.16;transform:translateY(-30px) scale(.94)}
+.gift-page[data-step="2"] .gf-cups{transition-delay:.21s}
+.gift-page[data-step="2"] .gf-cup{transition-delay:.16s}
+.gift-page footer{display:flex;align-items:center;justify-content:center;gap:6vw;border-top:1px solid var(--rule);grid-column:1/-1;padding:20px 0;color:#4e6058}
+@media(max-width:760px){.gift-page{display:block;text-align:center}.gf-art{margin:10px auto 0;max-width:430px}.gf-page{padding:0 0 25px;max-width:370px;margin:auto}.gf-v{font-size:17px;letter-spacing:0}.gf-page h1{margin:.34em 0}.gf-btn{margin-top:16px}.gift-page footer{gap:5vw;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.gift-page *{transition:none}}

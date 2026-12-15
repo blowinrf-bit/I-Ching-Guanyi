@@ -1,0 +1,127 @@
+.du-page{--sea:#216d65;--clay:#a14428;--spark:#ad661f;--dim:#706b5c;--row:clamp(36px,4.7vh,44px);--cap:31px;--edge:clamp(10px,3vw,31px);padding:0 5vw 10vh}
+.du-shell{width:100%;max-width:875px;margin:auto}
+.du-header,.du-sub{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.du-header{padding:clamp(12px,2vh,24px) 0 4px}
+.du-header h1,.du-sub h2,.du-name,.du-axis button,.du-paths b{font-family:pen,Song,serif}
+.du-header h1{font-size:clamp(28px,3.15vw,42px);letter-spacing:.07em;line-height:1.3}
+.du-tools{display:flex;align-items:center;gap:1.45em;white-space:nowrap;color:var(--sea);font-size:15px}
+.du-tools button{min-height:42px}
+.du-tools button:disabled{opacity:.45;cursor:default;color:var(--dim)}
+.du-openers{display:flex;justify-content:center;align-items:center;gap:clamp(14px,4vw,65px);margin:0 auto}
+.du-a{--side:var(--sea)}
+.du-b{--side:var(--clay)}
+.du-choice,.du-name{position:relative;display:flex;align-items:center}
+.du-choice{color:var(--side);gap:1vw;cursor:pointer}
+.du-choice.du-b{flex-direction:row-reverse}
+.du-choice .du-painted{width:clamp(74px,9.6vw,112px);transition:transform .38s}
+.du-name{justify-content:center;font-size:clamp(28px,3.1vw,44px);line-height:1.15;cursor:pointer}
+.du-name i{position:absolute;left:100%;margin-left:5px;width:7px;height:7px;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.du-tri{display:block;text-align:center;font-size:14px;color:var(--dim);margin-top:5px;white-space:nowrap}
+.du-choice select{position:absolute;cursor:pointer;inset:0;width:100%;height:100%;font-size:17px;opacity:0}
+.du-choice:focus-within{outline:2px dashed currentColor;outline-offset:2px}
+.du-openers button{font:23px/1.3 Song,serif;color:var(--dim);min-width:34px;min-height:40px}
+.du-openers button:hover{color:var(--clay)}
+.du-desc{text-align:center;font-size:15px;color:var(--dim);margin:3px auto 11px}
+.du-field{width:100%;max-width:790px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) clamp(48px,8vw,88px) minmax(0,1fr);position:relative;align-items:start}
+.du-half{color:var(--side);position:relative}
+.du-half:before{content:"";display:block;position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#6cae9630,transparent 72%)}
+.du-b.du-half:before{background:radial-gradient(ellipse at center,#d898612a,transparent 72%)}
+.du-cap,.du-strands{display:grid;grid-template-columns:37fr 39fr 24fr;position:relative}
+.du-a .du-cap,.du-a .du-strands{grid-template-columns:24fr 39fr 37fr}
+.du-cap{height:var(--cap);font-size:16px}
+.du-cap a,.du-cap b{font-weight:400;grid-row:1;text-align:center;white-space:nowrap}
+.du-cap a{font-size:15px;color:var(--dim)}
+.du-cap a:hover{color:var(--clay)}
+.du-a .du-cap b,.du-a .du-src,.du-b .du-cap a,.du-b .du-end{grid-column:3;grid-row:1}
+.du-b .du-cap b,.du-b .du-src,.du-a .du-cap a,.du-a .du-end{grid-column:1;grid-row:1}
+.du-lines{width:100%;height:calc(var(--row)*6);grid-column:2;grid-row:1;overflow:visible}
+.du-a .du-lines{transform:scaleX(-1)}
+.du-lines path{stroke:currentColor;opacity:.44;stroke-width:1}
+.du-lines .du-off,.du-lines .du-off path{stroke:var(--spark);opacity:.85;stroke-width:1.6}
+.du-lines .du-chosen,.du-lines .du-chosen path{stroke:var(--side);opacity:1;stroke-width:2.6;stroke-linecap:round;stroke-dasharray:550;animation:du-ink .8s ease-out both}
+@keyframes du-ink{from{stroke-dashoffset:550}to{stroke-dashoffset:0}}
+.du-src,.du-end{position:relative;display:grid;grid-template-rows:repeat(6,var(--row))}
+.du-bar{display:grid;place-items:center;color:var(--side);width:100%;position:relative}
+.du-bar span{width:100%;opacity:.52;display:block;background:currentColor;height:clamp(7px,1vw,11px);clip-path:polygon(0 10%,38% 6%,85% 0,100% 8%,100% 95%,53% 90%,6% 99%,0 89%)}
+.du-end .du-bar span{height:clamp(5px,.75vw,8px)}
+.du-yin span{background:linear-gradient(90deg,currentColor 43%,transparent 43%,transparent 57%,currentColor 57%)}
+.du-bar.du-lit span,.du-bar:focus-visible span{opacity:1}
+.du-bar.du-diff span{opacity:.84}
+.du-bar.du-lit:before{content:"";position:absolute;inset:17% -6%;background:currentColor;opacity:.11;border-radius:45% 36% 56% 20%}
+.du-axis{display:flex;flex-direction:column;align-items:center}
+.du-axis>span{height:var(--cap);color:var(--dim);font-size:14px;letter-spacing:.1em}
+.du-axis button{font-size:19px;height:var(--row);width:100%;position:relative;isolation:isolate;color:var(--dim)}
+.du-axis button[aria-pressed=true]{color:var(--ink)}
+.du-axis button[aria-pressed=true]:before{content:"";width:1.62em;height:1.62em;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-6deg);border-radius:64% 54% 62% 47%;background:#efce7f90;z-index:-1}
+.du-axis button.du-marked:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 50%,var(--spark) 2px,transparent 2.9px),radial-gradient(circle at 88% 50%,var(--spark) 2px,transparent 2.9px);pointer-events:none}
+.du-key{margin:0 0 4px;text-align:center;color:var(--dim);font-size:14px}
+.du-key button{font-size:inherit;min-height:39px;color:var(--sea);margin-left:1em}
+.du-paths{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--rule)}
+.du-paths button{display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 0;color:var(--dim);position:relative;white-space:nowrap}
+.du-paths button[aria-pressed=true]{color:var(--sea);background:linear-gradient(100deg,transparent,#85b0a42b,transparent)}
+.du-paths button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 15% -1px;border-bottom:2px solid currentColor}
+.du-paths b{font-size:26px;font-weight:400;line-height:1.22}
+.du-paths span{font-size:15px}
+.du-tell{text-align:center;line-height:1.75;font-size:15px;color:var(--dim);padding:16px 0 22px}
+.du-tell p:first-child{font-size:19px;color:var(--ink);margin:0 0 3px}
+.du-tell a,.du-sub a,.du-reading details a{color:var(--sea);display:inline-block;padding:6px 0}
+.du-reading{border-top:1px solid var(--rule);padding-top:21px}
+.du-sub h2{font-size:28px}
+.du-pair{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:13px auto 22px}
+.du-single{grid-template-columns:1fr;max-width:600px}
+.du-pair article{color:var(--ink);--side:var(--sea);min-width:0}
+.du-pair article+article{--side:var(--clay)}
+.du-pair h3{font-size:20px;color:var(--side)}
+.du-pair p{line-height:1.85;margin:.6em 0;overflow-wrap:anywhere}
+.du-pair .du-score{font-size:14px;color:var(--dim);margin:3px 0 12px}
+.du-pair i{color:var(--side);margin-right:.6em;font:14px/1 Song,serif}
+.du-canon{font-size:19px}
+.du-gloss{color:var(--dim)}
+.du-canon em{font-style:normal;background:linear-gradient(transparent 72%,#edd7948a 72%)}
+.du-reading details{font-size:15px;line-height:1.85;color:var(--dim)}
+.du-reading summary{cursor:pointer;padding-block:10px}
+@media(hover:hover){
+ .du-bar:hover span{opacity:1}
+ .du-choice:hover .du-painted{transform:translateY(-4px)}
+ .du-shell button:not(:disabled):hover,.du-shell a:hover{color:var(--verm)}
+}
+@media(max-width:700px){
+ .du-page{padding-inline:4.5vw;--row:40px}
+ .du-tools{font-size:13px;gap:1em}
+ .du-paths button{flex-direction:column;gap:3px;padding:8px 0}
+ .du-paths b{font-size:23px}
+ .du-paths span{font-size:14px}
+ .du-key{font-size:13px;line-height:1.6;text-wrap:balance}
+ .du-tell{font-size:14px;text-wrap:pretty}
+ .du-tell p:first-child{font-size:17px}
+ .du-cap a,.du-cap b{font-size:14px}
+ .du-tri{font-size:13px}
+ .du-desc{font-size:14px}
+ .du-reading{padding-top:14px}
+ .du-pair{gap:7%}
+ .du-pair .du-score{font-size:13px}
+ .du-pair h3{font-size:17px}
+ .du-pair p{font-size:15px;line-height:1.75}
+ .du-pair p.du-canon{font-size:17px}
+ .du-sub h2{font-size:24px}
+ .du-sub a{font-size:14px}
+}
+@media(max-width:500px){
+ .du-openers{gap:5.5vw}
+ .du-choice,.du-choice.du-b{flex-direction:column;gap:0}
+ .du-openers button{margin-top:50px}
+ .du-choice .du-painted{width:76px;height:65px;margin:0 0 4px}
+ .du-name{font-size:26px}
+ .du-desc{margin:7px auto 10px}
+ .du-cap,.du-strands{grid-template-columns:38fr 30fr 32fr}
+ .du-a .du-cap,.du-a .du-strands{grid-template-columns:32fr 30fr 38fr}
+ .du-axis button{font-size:18px}
+}
+@media(max-width:360px){
+ .du-page{--row:36px}
+ .du-cap a,.du-tools,.du-paths span,.du-key{font-size:12px}
+ .du-header h1{font-size:24px}
+ .du-desc{font-size:13px}
+ .du-pair h3{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.du-lines .du-chosen,.du-lines .du-chosen path{animation:none}.du-choice .du-painted{transition:none}}

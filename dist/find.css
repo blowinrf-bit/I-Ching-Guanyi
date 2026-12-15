@@ -1,0 +1,126 @@
+.finder{
+  --fn-ink:#132d40;--fn-accent:#ab3c23;--fn-low:#5a6972;--fn-rule:rgba(19,45,64,.16);
+  width:min(1090px,91%);padding:clamp(34px,5vw,78px) 0 90px;margin:0 auto;
+  display:grid;grid-template-columns:minmax(245px,27%) minmax(0,1fr);column-gap:clamp(46px,7.1vw,106px);
+  align-items:end;color:var(--fn-ink);font-family:inherit;letter-spacing:.035em;line-height:1.6;
+}
+.finder * {box-sizing:border-box}
+.finder [hidden]{display:none!important}
+.finder button,.finder input{
+  margin:0;border:0;padding:0;background:none;color:inherit;box-shadow:none;border-radius:0;
+  font-family:inherit;line-height:inherit;letter-spacing:inherit;cursor:pointer;
+}
+.finder button:focus-visible{outline:1px solid var(--fn-accent);outline-offset:3px}
+.finder .fn-title{display:flex;align-items:flex-end;gap:19px;padding-bottom:15px}
+.finder .fn-title h1{font-weight:500;letter-spacing:.07em;font-size:clamp(50px,4.5vw,64px);margin:0;padding:0;line-height:1.04;white-space:nowrap}
+.finder .fn-title span{font-size:13px;color:var(--fn-low);line-height:1.3;padding-bottom:4px;letter-spacing:.07em}
+.finder .fn-search{
+  display:flex;align-items:center;gap:20px;min-width:0;position:relative;border-bottom:1px solid var(--fn-accent);padding:0 0 8px;
+}
+.finder .fn-search svg{width:21px;height:21px;flex:none;color:var(--fn-accent)}
+.finder .fn-search input{
+  cursor:text;width:100%;flex:1;min-width:0;font-size:clamp(30px,3.3vw,44px);
+  line-height:1.45;letter-spacing:.065em;outline:none;font-weight:500;caret-color:var(--fn-accent);
+}
+.finder .fn-search:focus-within{box-shadow:0 1px var(--fn-accent)}
+.finder .fn-search input::placeholder{color:var(--fn-low);font-size:.72em;letter-spacing:.05em}
+.finder .fn-search .fn-clear{flex:none;color:var(--fn-low);font-size:15px;min-height:42px;letter-spacing:.12em}
+.finder .fn-index,.finder .fn-main{align-self:start;min-width:0}
+.finder .fn-index{border-top:1px solid var(--fn-rule);margin-top:-1px}
+.finder .fn-shelf{display:grid;grid-template-columns:45px 1fr;column-gap:12px;padding:17px 0;align-items:start}
+.finder .fn-shelf>span{color:var(--fn-low);font-size:14px;letter-spacing:.17em;line-height:44px;white-space:nowrap}
+.finder .fn-shelf>div{display:flex;flex-wrap:wrap;column-gap:clamp(11px,1.25vw,20px);row-gap:2px}
+.finder .fn-shelf button{display:inline-block;position:relative;font-size:clamp(21px,1.93vw,26px);line-height:44px;white-space:nowrap}
+.finder .fn-shelf button::before{content:'';position:absolute;bottom:1px;left:50%;width:4px;height:4px;border-radius:50%;transform:translateX(-50%);background:transparent}
+.finder .fn-shelf button[aria-pressed=true]{color:var(--fn-accent)}
+.finder .fn-shelf button[aria-pressed=true]::before{background:var(--fn-accent)}
+.finder .fn-shelf:last-child{border-top:1px solid var(--fn-rule);margin-top:5px}
+.finder .fn-shelf:last-child button{font-size:20px;letter-spacing:.065em}
+.finder .fn-main{scroll-margin-top:94px}
+.finder .fn-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 8px;min-height:62px;color:var(--fn-low);font-size:15px;font-variant-numeric:tabular-nums}
+.finder .fn-filters{display:flex;align-items:center;gap:22px}
+.finder .fn-filters button{position:relative;padding:8px 0;line-height:27px;font-size:16px;white-space:nowrap}
+.finder .fn-filters button span{font-size:14px;margin-left:5px;font-variant-numeric:tabular-nums}
+.finder .fn-filters button[aria-pressed=true]{color:var(--fn-accent);font-weight:600}
+.finder .fn-filters button:disabled{opacity:.63;cursor:default}
+.finder .fn-lead{font-size:clamp(17px,1.63vw,21px);font-weight:500;line-height:1.85;padding:10px 0 24px;letter-spacing:.045em}
+.finder .fn-lead button{font-size:17px;color:var(--fn-accent);white-space:nowrap;line-height:2}
+.finder .fn-results{border-bottom:1px solid var(--fn-rule)}
+.finder .fn-results:empty{border:0}
+.finder .fn-row{
+  display:block;width:100%;text-align:left;position:relative;border-top:1px solid var(--fn-rule);
+  padding:23px 0 25px;scroll-margin-top:98px;
+}
+.finder .fn-address{display:flex;align-items:center;gap:12px;font-size:16px;line-height:1.55;color:var(--fn-low)}
+.finder .fn-address svg{width:23px;height:23px;color:var(--fn-ink);flex:none}
+.finder .fn-address b{color:var(--fn-ink);font-size:19px;font-weight:600;letter-spacing:.08em}
+.finder .fn-n{font-size:14px;font-variant-numeric:tabular-nums}
+.finder .fn-at{display:inline-flex;align-items:center}
+.finder .fn-at::before{content:'';display:inline-block;width:15px;border-top:1px solid currentColor;opacity:.52;margin-right:12px}
+.finder .fn-arrow{position:absolute;right:1px;top:24px;font-size:16px;color:var(--fn-low);font-family:serif}
+.finder .fn-passage{display:block;font-size:clamp(20px,1.98vw,26px);line-height:1.86;margin-top:9px;color:var(--fn-ink);text-wrap:pretty;letter-spacing:.04em;line-break:strict}
+.finder mark{color:var(--fn-accent);background:none;font-weight:600}
+.finder .fn-passage mark{text-emphasis:filled dot var(--fn-accent);text-emphasis-position:under right;-webkit-text-emphasis:filled dot var(--fn-accent);-webkit-text-emphasis-position:under right}
+.finder .fn-more{font-size:17px;line-height:44px;margin-top:18px;color:var(--fn-accent)}
+@media (hover:hover){
+  .finder .fn-row:hover .fn-arrow,.finder .fn-row:hover b,.finder .fn-shelf button:hover,.finder .fn-search .fn-clear:hover,.finder .fn-filters button:enabled:hover{color:var(--fn-accent)}
+  .finder .fn-row:hover .fn-arrow{transform:translate(1px,-1px)}
+  .finder .fn-lead button:hover,.finder .fn-more:hover{text-decoration:underline;text-underline-offset:.25em}
+}
+@media(max-width:1020px) {
+  .finder{grid-template-columns:231px minmax(0,1fr);column-gap:5.2vw}
+  .finder .fn-shelf{column-gap:4px;grid-template-columns:40px 1fr}
+  .finder .fn-shelf>div{column-gap:13px}
+  .finder .fn-title{gap:12px}
+  .finder .fn-title span{font-size:12px}
+  .finder .fn-shelf:last-child button{font-size:18px}
+}
+@media(max-width:790px){
+  .finder{display:block;width:min(91%,610px);padding:22px 0 70px}
+  .finder .fn-title{align-items:baseline;padding-bottom:15px;gap:16px}
+  .finder .fn-title h1{font-size:38px}
+  .finder .fn-title span{font-size:13px}
+  .finder .fn-search{gap:12px;padding-bottom:4px}
+  .finder .fn-search input{font-size:27px}
+  .finder .fn-search svg{width:17px;height:17px}
+  .finder .fn-index{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;padding:14px 0 12px;border:0;border-bottom:1px solid var(--fn-rule)}
+  .finder .fn-shelf{padding:0;grid-template-columns:46px minmax(0,1fr);gap:8px}
+  .finder .fn-shelf>span{font-size:13px;line-height:38px}
+  .finder .fn-shelf>div{column-gap:0;row-gap:1px}
+  .finder .fn-shelf button{padding-right:0;font-size:20px;min-width:36px;line-height:38px}
+  .finder .fn-shelf:not(:last-child) button:not(:first-child):not(:nth-child(2)){padding-inline:7px}
+  .finder .fn-shelf:last-child{border:0;grid-column:1/-1;margin:0}
+  .finder .fn-shelf:last-child>div{column-gap:11px;padding-left:7px}
+  .finder .fn-shelf:last-child button{font-size:17px}
+  .finder .fn-summary{font-size:14px;min-height:52px}
+  .finder .fn-filters{gap:16px}
+  .finder .fn-lead{padding:3px 0 14px;letter-spacing:.02em}
+  .finder .fn-row{padding:18px 0}
+  .finder .fn-address{font-size:15px;gap:10px}
+  .finder .fn-address b{font-size:17px}
+  .finder .fn-address svg{width:21px;height:21px}
+  .finder .fn-arrow{top:18px}
+  .finder .fn-passage{font-size:20px;letter-spacing:.025em}
+}
+@media(max-width:600px){
+  .finder .fn-index{display:block}
+  .finder .fn-shelf{grid-template-columns:40px 1fr;gap:4px}
+  .finder .fn-shelf>div{column-gap:clamp(3px,2.6vw,15px)}
+  .finder .fn-shelf:last-child>div{column-gap:16px}
+}
+@media(max-width:372px){
+  .finder .fn-shelf>div{column-gap:4px}
+  .finder .fn-shelf:last-child>div{column-gap:12px}
+  .finder .fn-shelf:last-child button{font-size:17px}
+  .finder .fn-filters{gap:10px}
+  .finder .fn-filters button{font-size:14px}
+  .finder .fn-filters button span{margin-left:3px}
+  .finder .fn-passage{font-size:18px}
+}
+.finder mark.fn-short{white-space:nowrap}
+@media(min-width:1021px) and (max-width:1170px){
+  .finder .fn-shelf>div{column-gap:11px}
+}
+@media(min-width:601px) and (max-width:790px){
+  .finder .fn-shelf:not(:last-child)>div{gap:0}
+}

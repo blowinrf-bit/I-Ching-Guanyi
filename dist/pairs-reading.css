@@ -1,0 +1,56 @@
+/* 卦序对读，沿用原篇笺色与书眉。 */
+.leaves.lv-pairs {position:relative}
+.lv-pairs .pr-toggle {
+  position:absolute;right:0;top:20px;min-height:42px;
+  font-size:15px;color:var(--lv-red);letter-spacing:.08em
+}
+.lv-pairs .lv-sides .pr-translation {
+  margin-top:.55em;line-height:1.85;font-size:clamp(16px,1.25vw,18px);
+  color:#465e65;letter-spacing:.035em
+}
+.lv-pairs .pr-translation span {
+  font-size:13px;white-space:nowrap;color:#846238;
+  margin-right:.7em;letter-spacing:.12em
+}
+.lv-pairs .pr-actions,.lv-pairs .pr-refs {
+  display:flex;align-items:center;flex-wrap:wrap;gap:2px 1.25em;
+  margin-top:6px;font-size:15px
+}
+.lv-pairs .pr-actions .lv-all,.lv-pairs .pr-note {
+  margin:0;display:inline-flex;align-items:center;min-height:40px;
+  white-space:nowrap;font-size:inherit;border:0;
+  text-decoration:underline;text-decoration-color:var(--lv-rule);text-underline-offset:.4em
+}
+.lv-pairs .pr-note {color:var(--lv-red)}
+.lv-pairs .pr-more {grid-column:2;min-width:0;margin-top:9px}
+.lv-pairs .pr-more summary {
+  width:fit-content;display:flex;align-items:center;gap:.85em;list-style:none;
+  font-size:15px;color:var(--lv-red);min-height:42px
+}
+.lv-pairs .pr-more summary::-webkit-details-marker {display:none}
+.lv-pairs .pr-more summary span {color:var(--lv-soft);font-size:.94em;letter-spacing:.04em}
+.lv-pairs .pr-more summary:after {content:'＋'}
+.lv-pairs .pr-more[open] summary:after {content:'－'}
+.lv-pairs .pr-more .pr-other {font-size:clamp(16px,1.42vw,19px);line-height:1.95}
+.lv-pairs .pr-exchange {width:min(100%,790px);margin:16px auto}
+@supports (grid-template-rows:subgrid) {
+  .lv-pairs .lv-sides {row-gap:0}
+  .lv-pairs .lv-sides > article {display:grid;grid-row:span 3;grid-template-rows:subgrid}
+  .lv-pairs .lv-sides .lv-cite {align-self:start}
+  .lv-pairs .pr-actions {grid-row:3}
+}
+@media (max-width:790px) {
+  .lv-pairs .pr-toggle {top:10px}
+}
+@media (max-width:690px) {
+  .lv-pairs .lv-list summary {margin-left:0}
+  .lv-pairs .pr-toggle {font-size:14px;letter-spacing:.03em}
+  .lv-pairs .lv-sides .pr-translation {font-size:15px;letter-spacing:.015em;line-height:1.75}
+  .lv-pairs .pr-actions,.lv-pairs .pr-refs {font-size:14px;column-gap:.8em;letter-spacing:.02em}
+  .lv-pairs .lv-sides:has(.lv-long) > article {display:block}
+  .lv-pairs .pr-more summary {font-size:14px;gap:.6em}
+}
+@media (max-width:420px) {
+  .lv-pairs .pr-more {grid-column:1 / -1}
+  .lv-pairs .pr-actions {column-gap:.6em;letter-spacing:0}
+}

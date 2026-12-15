@@ -1,0 +1,56 @@
+.gy-fan{--green:#215745;--red:#9d472c;--fine:#706654;color:#323d35;width:min(94%,1490px);margin:0 auto}
+.gy-scene{display:grid;grid-template-columns:62% 32%;gap:5%;min-height:max(500px,calc(100svh - var(--mast) - 96px));align-items:center;padding:30px 0 48px}
+.gy-paper{position:relative;aspect-ratio:828/500;isolation:isolate}
+.gy-paper>svg{width:100%;display:block;mix-blend-mode:multiply}
+.gy-touch{position:absolute;border-radius:48%;touch-action:manipulation}
+.gy-touch:hover{background:#fff5c747;mix-blend-mode:soft-light}
+.gy-touch:focus-visible{outline:2px dashed var(--red);outline-offset:0}
+.gy-word{font-size:clamp(16px,1.33vw,22px);line-height:1.95;max-width:20em}
+.gy-word h1{font:clamp(75px,7.4vw,114px)/1.2 pen,Song,serif;color:var(--green);letter-spacing:.05em;margin:16px 0 22px}
+.gy-label,.gy-tip{font-size:clamp(14px,1.06vw,17px);color:var(--fine)}
+.gy-label{letter-spacing:.1em}
+.gy-tip{margin-top:14px;text-wrap:pretty}
+.gy-lift,.gy-jump a{padding:4px 0;display:inline-flex;align-items:center;color:var(--red);border-bottom:1px solid;letter-spacing:.05em}
+.gy-lift{margin-top:26px;gap:18px}
+.gy-lift span{transition:transform .25s}
+.gy-lift:hover span{transform:translateY(-4px)}
+.gy-result{display:flex;align-items:center;gap:14px;margin:18px 0}
+.gy-result .f-icon{width:clamp(32px,3.6vw,52px);color:var(--green)}
+.gy-result h1{font-size:clamp(36px,4.5vw,68px);margin:0;letter-spacing:0;transition:color .15s}
+.gy-result:hover h1{color:var(--red)}
+.gy-pick,.gy-jump{display:flex;align-items:center;gap:clamp(14px,2vw,31px);margin-top:20px;font-size:clamp(14px,1.08vw,17px)}
+.gy-jump{font-size:clamp(15px,1.14vw,19px)}
+.gy-pick button{line-height:42px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.gy-pick [aria-pressed=true]{color:var(--red);border-color:currentColor}
+.gy-cursor{display:flex;align-items:center;justify-content:center;margin-top:18px;color:var(--fine)}
+.gy-cursor button{height:48px;min-width:46px;font-size:18px;font-variant-numeric:tabular-nums}
+.gy-cursor button[aria-current]{color:var(--red);font-size:25px;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+.gy-cursor i{height:1px;width:clamp(27px,5vw,70px);background:var(--rule)}
+@media(max-width:990px){.gy-scene{grid-template-columns:58% 39%;gap:3%}}
+@media(max-width:760px){
+ .gy-scene{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:16px 0 36px}
+ .gy-drawing{width:min(100%,510px)}
+ .gy-word{width:min(91%,440px);max-width:none;font-size:16px;line-height:1.8}
+ .gy-word>h1{font-size:52px;margin:5px 0 10px}
+ .gy-label,.gy-tip{font-size:14px}
+ .gy-cursor{margin-top:3px}
+ .gy-result{margin:8px 0 12px}
+ .gy-result h1{font-size:40px}
+ .gy-lift,.gy-pick,.gy-jump{margin-top:12px}
+ .gy-tip{margin-top:9px}
+ .gy-pick{justify-content:space-between}
+ .gy-jump{gap:25px}
+ .gy-fan .gy-touch{width:calc(max(28px,11%))}
+}
+@media(max-width:365px){.gy-word{width:96%}.gy-pick{gap:8px}.gy-pick button{font-size:13px}.gy-cursor button{min-width:43px}}
+@media(prefers-reduced-motion:no-preference){
+ .gy-twig{stroke-dasharray:1;animation:gy-thread .55s both}
+ .gy-split{animation:gy-cut .72s cubic-bezier(.19,.76,.34,1) both}
+ .gy-new{animation:gy-stroke .45s .44s both;transform-origin:left;transform-box:fill-box}
+ .gy-letters{animation:gy-fade .42s .48s both}
+ .gy-paper{animation:gy-fade .42s both}
+}
+@keyframes gy-thread{from{stroke-dashoffset:1}}
+@keyframes gy-cut{from{opacity:.15;transform:translate(var(--dx),var(--dy)) scale(.72)}}
+@keyframes gy-fade{from{opacity:0}}
+@keyframes gy-stroke{from{transform:scaleX(0)}}

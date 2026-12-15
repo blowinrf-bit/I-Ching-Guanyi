@@ -1,0 +1,77 @@
+/* 薄印。纸纹固定在页上，换页时图案从纸下经过。 */
+.ss-art{mix-blend-mode:multiply}
+.ss-art canvas,.plateArt img,.lv-swallow,.wn-ink,.ww-picture .minipic,.agy .minipic{
+  -webkit-mask-image:var(--dry-paper, none);
+  mask-image:var(--dry-paper, none);
+  -webkit-mask-size:204px 204px;
+  mask-size:204px 204px;
+  filter:saturate(.82)
+}
+.ss-art canvas{
+  -webkit-mask-size:234px 234px;mask-size:234px 234px;
+  filter:saturate(.89);opacity:.985
+}
+.plateArt img,.leaves .lv-swallow{opacity:.98;filter:saturate(.82)}
+.leaves .lv-swallow{aspect-ratio:1.37;clip-path:polygon(0 0,100% 0,100% 100%,70% 100%,42% 84%,0 84%)}
+.f-paper .wn-ink{width:100%;max-height:100%}
+.f-live .f-paper{width:min(25vw,35vh,302px)}
+.f-spec .f-paper{width:79%}
+.f-paper.du-painted{aspect-ratio:1}
+.rv-bend .f-paper .wn-ink{width:74%}
+.wn-page .wn-wheel{background:none}
+.wn-small .wn-ink{width:87%;border-radius:0;filter:saturate(.69);opacity:.94;transition:transform .28s,opacity .28s,filter .24s}
+.wn-small.wn-focused .wn-ink,.wn-small:focus-visible .wn-ink,.wn-small:hover .wn-ink{filter:saturate(.93)}
+.wn-small.wn-focused:before{inset:0;border-color:#a15835aa}
+.wn-small:disabled{opacity:0}
+.wn-page:not([data-size="64"]) .wn-disc path{opacity:0}
+.wn-page:not([data-size="64"]) .wn-small .wn-ink{filter:saturate(.80)}
+.wn-page[data-size="64"] .wn-hubs button{color:#6b6355!important}
+.wn-core .wn-ink{width:76%;filter:saturate(.84)}
+.wn-core span:last-child{font-size:2.65cqw;letter-spacing:.08em}
+.wn-disc{pointer-events:none}
+.wn-side .wn-hed h1,.wn-core a,.season .ss-poem h1{color:#253a54}
+.fo-plates .wn-ink{mask-image:var(--dry-paper,none);-webkit-mask-image:var(--dry-paper,none)}
+.fo-plates{width:28%;left:2.5%;mask-image:radial-gradient(ellipse,#000 61%,transparent 77%)}
+@media(max-width:780px){
+ .fo-plates{width:min(28%,115px);left:0}
+ .f-spec .f-paper{width:94%}
+ .f-live .f-paper{width:min(28vw,154px)}
+}
+/* 读图时退开周围的颜色，中心留一个句子。 */
+.wn-rim{gap:clamp(8px,1.9vw,34px);font-size:17px;margin-top:7px}
+.wn-rim .wn-to{text-align:center;line-height:1.65;letter-spacing:.065em;color:#293c4a}
+.wn-rim button{flex:0 0 43px}
+.wn-dial.wn-looking .wn-small:not(.wn-focused):not(:disabled) .wn-ink{opacity:.52;filter:saturate(.47)}
+.wn-dial.wn-looking .wn-core .wn-ink{animation:none}
+.wn-small .wn-ink,.f-spec .f-paper .wn-ink{-webkit-mask-size:108px 108px;mask-size:108px 108px}
+.wn-dial .wn-small.wn-focused .wn-ink{opacity:1;filter:saturate(.9)}
+.wn-hubs button{font-weight:400}
+.wn-dial .wn-small:focus-visible{outline:1px solid #355b79}
+.wn-dial .wn-small{touch-action:manipulation}
+@media(max-width:780px){
+ .wn-rim{font-size:15px;gap:1.7vw}
+ .wn-rim button{font-size:13px}
+ .wn-rim .wn-to{min-width:min(11em,57vw);font-size:clamp(13px,3.9vw,16px)}
+ .wn-small .wn-ink,.f-spec .f-paper .wn-ink{mask:none;opacity:.86}
+}
+.item6 .pivot,.item3 .pivot{display:block;overflow:visible}
+.item6 .pivot span,.item3 .pivot span{position:absolute;left:50%;top:130%;width:1.56em;height:1.56em;font-size:clamp(13px,1.05vw,16px);border:0;border-radius:50%;translate:-50% -50%;background:transparent;color:#795646}
+.item6 .pivot[aria-current] span,.item3 .pivot[aria-current] span,.item6 .pivot:hover span,.item3 .pivot:hover span{background:#9a432a;color:white;transform:none}
+.item3 .pivot span{top:148%}
+.item3 .pivot:last-child span{top:140%}
+.item3 .pivot:nth-last-child(2) span{top:124%}
+.item6 .pivot span{top:138%;left:70%}
+.item6 .pivot:first-of-type span{left:54%}
+.item6 .pivot:nth-last-child(3) span{left:75%}
+.item6 .pivot:last-child span{left:72%}
+.item6 .pivot{border-radius:50%}
+.item6 .pivot:focus-visible,.item3 .pivot:focus-visible{outline:1px dashed #9a432a}
+.fo-plates .wn-still:only-child{opacity:1;transform:none}
+.fo-plates .wn-still svg{display:block;width:100%;height:100%;overflow:visible}
+@media(max-width:430px){
+ .item3.inside .print{margin-bottom:30px}
+ .item3.inside .tip{bottom:-30px}
+ .item6 .pivot span,.item3 .pivot span{font-size:13px}
+}
+.item6 .pivot:nth-last-child(2) span{top:140%}
+@media(forced-colors:active){.wn-ink,.plateArt img,.ss-art canvas{filter:none;mask:none}}

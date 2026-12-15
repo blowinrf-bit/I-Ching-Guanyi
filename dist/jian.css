@@ -1,0 +1,118 @@
+/* 随文一行。笺注另开，原页的字和图不退场。 */
+.jn-lite,.t-peek .jn-peek{font:16px/1.87 Song,"Songti SC",serif;letter-spacing:.025em;color:#465e65;text-wrap:pretty;margin:.28em 0 .4em}
+.leaves:not([data-depth=plain]) .jn-lite,.leaves.lv-only .jn-small{display:none}
+.jn-lite>span:first-child,.jn-peek small{font-size:13px;margin-right:1em;color:#846238;white-space:nowrap}
+.jn-lite.jn-small{font-size:15px;color:#6b6457;margin:.06em 0 0}
+.jn-entire{font-size:14px;color:#2b615c;margin-left:.75em;text-decoration:underline;text-underline-offset:.3em;text-decoration-color:#728b8260}
+.jn-ex .jn-scale{border:0;margin:7px 0 0;text-align:left}
+.jn-ex .jn-scale summary{display:block;padding:5px 0 0;text-align:center;font-size:14px;color:#845430;cursor:pointer;list-style:none}
+.jn-ex .jn-scale summary:after{content:' ＋'}
+.jn-ex .jn-scale[open] summary:after{content:' －'}
+.jn-ex .jn-scale p{margin:7px 0 5px;line-height:1.85;font-size:16px}
+.jn-prompt{margin-top:.5em}
+.jn-link,.ss-why,.fo-bai,.t-sub button[data-jian]{text-align:left;color:#28615f;font-size:15px;line-height:1.65;letter-spacing:.035em;padding:.3em 0}
+.jn-link:after,.ss-why:after{content:"  ›";font-family:serif;color:#a45630}
+.jn-lite>.jn-link{font-size:14px;margin-left:.5em;white-space:nowrap}
+.jn-link:hover,.ss-why:hover,.fo-bai:hover,.t-sub button[data-jian]:hover{color:var(--verm)}
+.ss-inscription{gap:clamp(6px,.86vw,15px);white-space:nowrap}
+.ss-inscription i{width:clamp(12px,2vw,30px);flex-shrink:1}
+.ss-inscription .ss-bai{margin-left:auto;font-size:13px;min-height:36px;letter-spacing:.035em;color:#74694f;border-bottom:1px dotted #a98a5c75}
+.ss-bai:hover{color:var(--verm)}
+.ss-copy .ss-footnote{color:#4a5b60;line-height:1.8;min-height:3.6em;font-size:clamp(16px,1.28vw,19px);margin-top:18px;text-wrap:pretty;gap:10px}
+.ss-why{font-size:clamp(15px,1.19vw,18px);display:block;min-height:40px;margin-top:3px;letter-spacing:.015em}
+.ss-copy .ss-turn{margin-top:clamp(18px,4vh,56px)}
+.jn-fold{display:flex;gap:.95em;justify-content:center;align-items:center}
+.fo-bai{color:inherit;font:inherit}
+.s-note .jn-lite{margin:0 0 .5em}
+.theatre .t-sub button[data-jian]{font:inherit;white-space:nowrap;min-height:36px}
+@media(min-width:781px) and (max-width:1070px){
+ .ss-inscription{font-size:15px;letter-spacing:.08em;gap:6px}
+ .ss-inscription i{width:12px}
+ .ss-copy .ss-footnote{display:block;min-height:3.6em}
+ .ss-footnote span{margin-right:9px}
+}
+@media(max-width:780px){
+ .ss-inscription{gap:6px}
+ .ss-copy .ss-footnote{display:block;font-size:15px;margin-top:10px;line-height:1.68;min-height:3.36em}
+ .ss-copy .ss-turn{margin-top:12px}
+ .ss-why{font-size:15px;min-height:35px;margin-top:0}
+ .ss-inscription .ss-bai{font-size:12px;letter-spacing:0}
+ .leaves .mg-tabs>div{gap:clamp(9px,3.7vw,21px)}
+ .leaves .mg-tabs button{letter-spacing:.04em}
+ .jn-lite>.jn-link{padding:.4em 0}
+}
+@media(max-width:395px){
+ .ss-copy .ss-inscription i{display:none}
+ .ss-copy .ss-inscription{font-size:14px;gap:5px}
+ .ss-why{font-size:14px;letter-spacing:0}
+ .ss-inscription span{width:26px;height:29px}
+ .ss-copy .ss-footnote{min-height:3.36em}
+}
+@media(max-width:359px){
+ .ss-why{font-size:13px}
+ .ss-why:after{content:""}
+ .ss-copy .ss-inscription{font-size:13px;letter-spacing:0}
+ .ss-copy .ss-footnote{font-size:14px;min-height:3.36em}
+ .mg-tabs>span{display:none}
+ .leaves .mg-tabs>div{gap:4vw}
+}
+html:has(.jn-sheet[open]){overflow:hidden}
+.jn-sheet{--jn-tone:#8b532a;--jn-link:#235e59;--edge:clamp(28px,3.5vw,56px);padding:0 var(--edge) max(36px,env(safe-area-inset-bottom));margin:0 0 0 auto;position:fixed;inset:0;border:none;border-left:1px solid #74593533;width:min(516px,92vw);max-width:none;height:100%;max-height:100%;overflow:auto;overscroll-behavior:contain;background:#fcfaf2;color:var(--ink);font:17px/1.92 Song,"Songti SC",serif;box-shadow:-10px 0 60px #35240c11;scrollbar-width:thin;overflow-wrap:anywhere;text-wrap:pretty}
+.jn-sheet::backdrop{background:#2e283528}
+.jn-sheet header{position:sticky;top:0;background:#fcfaf2;border-bottom:1px solid #a679453d;padding:clamp(18px,5vh,56px) 0 14px;z-index:2}
+.jn-sheet header>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.jn-sheet header button{font-size:14px;letter-spacing:.04em;min-height:40px;white-space:nowrap;color:#685c4c}
+.jn-sheet header button span{font:22px/1 serif;vertical-align:-.07em;margin-left:.22em}
+.jn-sheet h2{font-size:16px;letter-spacing:.09em;color:var(--jn-tone)}
+.jn-sheet h2 span{font-size:14px;color:#70604a}
+.jn-sheet .jn-original{font:clamp(22px,2vw,29px)/1.61 Song,serif;color:#253a54;letter-spacing:.045em;margin:12px 0 2px}
+.jn-sheet .jn-prose>.jn-original{font-size:20px;line-height:1.8}
+.jn-sheet .jn-prose{padding:15px 0 0}
+.jn-sheet small,.jn-ex small{font-size:13px;letter-spacing:.075em;color:var(--jn-tone,#845430);padding-right:.9em;white-space:nowrap}
+.jn-sheet p{margin:0 0 20px}
+.jn-sheet h3{margin:27px 0 11px;font-size:21px;line-height:1.58;letter-spacing:.03em;color:#234a47;font-weight:600}
+.jn-sheet .jn-translation{color:#50616b;font-size:17px}
+.jn-sheet details{border-top:1px solid #ae916946;margin:0;padding:0 0 1px}
+.jn-sheet summary{display:flex;cursor:pointer;align-items:baseline;gap:.5em;list-style:none;font-size:16px;letter-spacing:.055em;color:#275451;padding:13px 0}
+.jn-sheet summary::-webkit-details-marker{display:none}
+.jn-sheet summary span{color:#807258;font-size:14px;letter-spacing:.01em}
+.jn-sheet summary:after{content:"＋";margin-left:auto;color:#9e5b36}
+.jn-sheet [open]>summary:after{content:"－"}
+.jn-sheet dl{display:grid;grid-template-columns:auto 1fr;gap:8px 17px;margin:0 0 25px;font-size:16px}
+.jn-sheet dt{max-width:6.5em}
+.jn-sheet a{color:var(--jn-link)}
+.jn-sheet a:hover,.jn-sheet button:hover{color:var(--verm)}
+.jn-sheet dd{margin:0}
+.jn-notes section{margin:0 0 20px;padding:0 0 0 17px;border-left:2px solid #b3804550}
+.jn-notes section a{font-size:14px}
+.jn-notes blockquote{font-size:20px;line-height:1.6;margin:6px 0}
+.jn-notes p,.jn-echo p{font-size:16px;color:#4d5557}
+.jn-echo{margin:10px 0 23px;padding:10px 16px 13px;background:#a4733710;font-size:18px;line-height:1.75}
+.jn-echo>a{display:block}
+.jn-echo>small,.jn-echo a small{display:block;margin-bottom:4px}
+.jn-echo mark{background:linear-gradient(transparent 70%,#ead4a2b0 0);color:inherit}
+.jn-echo p{margin:5px 0 0}
+.jn-again{margin:15px 0}
+.jn-sheet nav{display:flex;gap:1em;flex-wrap:wrap;justify-content:space-between;margin-top:26px;padding:19px 0 0;border-top:1px solid var(--rule);font-size:15px}
+.jn-ex{padding:10px 0 14px;margin:10px auto 20px;border-block:1px solid var(--rule);text-align:left;max-width:410px;color:var(--ink)}
+.jn-ex button{display:flex;align-items:center;gap:7%;width:100%;text-align:left}
+.jn-ex button>svg{width:34%;max-width:125px;flex:none}
+.jn-ex button>span{display:grid;gap:5px;font-size:16px;line-height:1.65}
+.jn-ex strong{font-size:21px;font-weight:500;letter-spacing:.1em}
+.jn-ex em{font-size:15px;font-style:normal;color:#995028}
+.jn-ex>div{font-size:14px;line-height:1.8;margin-top:6px;text-align:center}
+.jn-ex>div a{color:#2b605a}
+@media(max-width:700px){
+ .jn-sheet{--edge:clamp(20px,6vw,36px);height:auto;width:100%;max-height:82vh;max-height:82dvh;margin:auto 0 0;border-radius:19px 19px 0 0;border:0;border-top:1px solid #79552b33;padding-bottom:calc(28px + env(safe-area-inset-bottom));font-size:16px}
+ .jn-sheet::backdrop{background:#30272845}
+ .jn-sheet header{padding:12px 0 11px}
+ .jn-sheet .jn-original{font-size:21px;margin:6px 0 2px}
+ .jn-sheet h3{font-size:19px;margin:18px 0 9px}
+ .jn-sheet .jn-prose{padding-top:12px}
+ .jn-sheet h2{font-size:15px;letter-spacing:.055em}
+ .jn-sheet .jn-translation{font-size:16px}
+ .jn-sheet p{margin-bottom:16px}
+ .jn-ex button>span{font-size:15px}
+}
+@media(max-height:550px){.jn-sheet header{position:static;padding:8px 0}.jn-sheet header button{min-height:32px}}
+
